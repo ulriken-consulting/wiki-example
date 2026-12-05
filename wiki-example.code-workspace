@@ -1,0 +1,32 @@
+{
+	// Copy this file into your product repo, rename it, and adjust the folder
+	// list below. Folders are resolved relative to this file's location, so all
+	// repos must be cloned as sibling folders for the paths to resolve.
+	//
+	// The wiki is included as a folder so you can read and edit it next to the
+	// code. Codex itself does not read this file; it works from the directory
+	// you start it in. See docs/workspace-setup.md for the full walkthrough.
+	"folders": [
+		{
+			"name": "product repo (rename me)",
+			"path": "."
+		},
+		{
+			"name": "wiki",
+			"path": "../wiki-example"
+		},
+		{
+			"name": "frontend",
+			"path": "../my-frontend"
+		},
+		{
+			"name": "backend",
+			"path": "../my-backend"
+		},
+		{
+			"name": "database",
+			"path": "../my-db-scripts"
+		}
+	],
+	"settings": {}
+}

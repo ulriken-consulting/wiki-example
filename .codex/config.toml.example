@@ -1,0 +1,62 @@
+# Example Codex project configuration for this wiki/template.
+#
+# This is a committed EXAMPLE, not live config — this repo's .gitignore excludes the real
+# `.codex/config.toml` so nobody accidentally commits a personal or site-specific setup
+# (API keys, internal MCP endpoints, etc).
+#
+# To use it: copy this file to `.codex/config.toml` in your product repo (or to
+# `~/.codex/config.toml` for a personal, cross-repo default) and edit the placeholders.
+# Project-level `.codex/config.toml` and `.codex/agents/*.toml` only load when Codex considers
+# the project "trusted" — check your Codex CLI's current trust-prompt behavior if this doesn't
+# seem to take effect.
+#
+# Verified against OpenAI's Codex docs as of 2026-12; re-check `codex --help` / current docs
+# before relying on exact field names, since this surface changes quickly.
+
+# --- Sandbox & approvals -----------------------------------------------------------------
+#
+# "workspace-write" (the default) lets Codex read/write inside the workspace with network access
+# off by default, and still asks before anything outside that. This is a reasonable default for
+# day-to-day coding.
+sandbox_mode = "workspace-write"
+
+# If you want Codex to only read and never write/execute without your explicit say-so (e.g. for
+# a first look at an unfamiliar repo, or a pure code-review session), switch to "read-only"
+# instead — either here, or live with the `/permissions` command in a session.
+# sandbox_mode = "read-only"
+
+# "on-request" means Codex asks before anything the sandbox itself doesn't already allow (e.g.
+# network access, or writes outside the workspace). Do not use "untrusted" — that approval
+# policy is retired and can prevent Codex from starting.
+approval_policy = "on-request"
+
+# Network access is off by default even in "workspace-write". Only enable it if a task genuinely
+# needs it (e.g. installing a dependency), and prefer enabling it for a single session rather
+# than leaving it on by default.
+# [sandbox_workspace_write]
+# network_access = true
+
+# There is a more permissive mode sometimes referenced as "danger-full-access" in community
+# discussion of Codex sandboxing. It is NOT confirmed in the docs this file was built from —
+# verify it exists and what it actually disables in your installed Codex version before using
+# it, and do not enable it by default in a shared/committed config.
+
+# --- Subagents ----------------------------------------------------------------------------
+#
+# Subagents (this repo ships two examples in .codex/agents/: code-reviewer, test-runner) inherit
+# the sandbox/approval settings above — they cannot grant themselves broader access than the
+# parent session has.
+# [agents]
+# enabled = true
+# max_concurrent_threads_per_session = 2
+
+# --- MCP servers ----------------------------------------------------------------------------
+#
+# Placeholder for a READ-ONLY Oracle MCP server. Never put a password or connection string
+# directly in this file — use environment variables (set outside of any committed file) and
+# point the MCP server config at them. Verify the exact [mcp_servers.*] schema against
+# `codex mcp --help` / current docs for your installed version before relying on this shape.
+# [mcp_servers.oracle-readonly]
+# command = "npx"
+# args = ["-y", "@example/mcp-server-oracle", "--read-only"]
+# env = { ORACLE_CONNECTION_STRING = "${ORACLE_READONLY_CONNECTION_STRING}" }

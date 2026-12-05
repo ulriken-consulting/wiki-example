@@ -1,0 +1,18 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+
+# Codex local state (never commit real config with secrets)
+.codex/config.toml
+.codex/AGENTS.md
+.mcp.json
+*.local.toml
+*.local.json
+
+# Logs and scratch
+*.log
+.status/
+/tmp/

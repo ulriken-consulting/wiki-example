@@ -2,7 +2,7 @@
 
 1. **Check your ChatGPT Enterprise agreement and data residency.** Confirm with the agreement owner what applies to Codex in your workspace and setup. Where are prompts, responses, and included context stored and processed? Check retention, logging, and use for model training. Record what is confirmed and what remains open.
 2. **Clone `wiki-example` into your organization's Bitbucket.** Adapt the wiki, `AGENTS.md` template, skills, and example configuration to your stack, workflows, and policies.
-    - If ready, you can use AI to analyze some of your repos wrt to this wiki-example setup and find gaps or adaptions.
+    - If ready, you can use AI to analyze some of your repos wrt this wiki-example setup and find gaps or adaptions.
 3. **Decide what your team must change before using Codex.**
     - Map sensitive information the agent can read: working files, Git history, local configuration, logs, test data, and results from connected tools.
     - For each category, decide whether the agreement permits sending it to or from the cloud in prompts, context, and responses, and whether the remaining risk is acceptable. Block use with unapproved data.

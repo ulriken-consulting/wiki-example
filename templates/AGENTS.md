@@ -56,6 +56,17 @@ mistake twice.
 - Do not change CI/pipeline configuration as a side effect of an application code change.
 - `<TODO: any other repo-specific boundary>`
 
+## Delegation
+
+- In the primary session, when delegation is allowed, start `tech-lead` for changes spanning
+  components or when a development/review loop is requested. Send the goal, repo scope,
+  constraints, and acceptance criteria, then wait for its result. Handle small,
+  single-component tasks directly unless a loop was requested.
+- If `tech-lead` cannot spawn specialists but the primary session can, run the workflow in
+  `.codex/agents/tech-lead.toml` with direct delegation. If required delegation is unavailable,
+  report it as a blocker; do not substitute self-review for independent review.
+  Setup and example: `docs/agent-orchestration.md` in the wiki.
+
 ## Definition of Done
 
 - [ ] The stated task is complete — not partially, not "mostly."

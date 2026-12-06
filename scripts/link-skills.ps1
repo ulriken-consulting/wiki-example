@@ -1,8 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Links this wiki's .agents/skills folder into a product repo via a Windows junction, so Codex
-    so Codex discovers the shared skills without copying files.
+    Links this wiki's .agents/skills folder into a product repo via a Windows junction, so Codex discovers the shared skills without copying files.
 
 .DESCRIPTION
     Run this script FROM INSIDE the product repo that should gain access to the skills
@@ -57,7 +56,8 @@ if (Test-Path $targetLinkPath) {
     if ($existingItem.LinkType -eq 'Junction') {
         Write-Output "A junction already exists at '$targetLinkPath' -> '$($existingItem.Target)'."
         Write-Output "Remove it first (Remove-Item '$targetLinkPath') if you want to re-point it."
-    } else {
+    }
+    else {
         Write-Error "'$targetLinkPath' already exists and is not a junction. Refusing to overwrite a real folder/file — move or remove it manually first."
     }
     exit 1

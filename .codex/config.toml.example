@@ -43,12 +43,12 @@ approval_policy = "on-request"
 
 # --- Subagents ----------------------------------------------------------------------------
 #
-# Subagents (this repo ships two examples in .codex/agents/: code-reviewer, test-runner) inherit
-# the sandbox/approval settings above — they cannot grant themselves broader access than the
-# parent session has.
-# [agents]
-# enabled = true
-# max_concurrent_threads_per_session = 2
+# See docs/agent-orchestration.md. The cap leaves room for the coordinator and its specialists.
+# max_depth = 2 permits primary -> tech-lead -> specialist on V1; V2 ignores this setting.
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+max_depth = 2
 
 # --- MCP servers ----------------------------------------------------------------------------
 #

@@ -51,12 +51,12 @@ knowing:
 
 - They **inherit** the parent session's sandbox mode, approval policy, model provider, and MCP
   servers — a subagent file cannot grant itself broader access than the session already has.
-- Required fields are `name`, `description`, and `developer_instructions`. Everything else
-  (`model`, `model_reasoning_effort`, feature toggles) is optional — this template's example
-  agents (`code-reviewer`, `test-runner`) omit `model` deliberately, so they follow whatever
-  model the parent session is using rather than hardcoding one that may become outdated.
-- Global subagent behavior (how many can run concurrently, a default model/reasoning effort for
-  subagents generally) is configured once under `[agents]` in `config.toml`, not per-agent.
+- Required fields are `name`, `description`, and `developer_instructions`. The examples leave
+  model and reasoning effort unset so that a spawn request can select them, or the session can
+  use its configured defaults instead of a hardcoded model.
+- The example `[agents]` block caps concurrent subagent threads and allows two levels of
+  delegation on V1. V2 ignores `max_depth`. See `docs/agent-orchestration.md` for the
+  `tech-lead` workflow, model routing, and setup.
 
 ## MCP (Model Context Protocol) servers
 

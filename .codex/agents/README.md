@@ -4,7 +4,7 @@ Codex reads only the `.toml` files in this folder; this README is for humans.
 
 | Agent | Role |
 |---|---|
-| `tech-lead` | Plans work and delegates to the specialists below |
+| `tech-lead` | Delegates scoped tasks and runs the development, review, and verification loop |
 | `react-developer` | React/TypeScript frontend |
 | `kotlin-developer` | Kotlin services |
 | `java-developer` | Java services |
@@ -15,3 +15,5 @@ Codex reads only the `.toml` files in this folder; this README is for humans.
 
 Each agent names the `standards/*.md` files it must read first. Add a new agent by creating a
 `.toml` with `name`, `description` and `developer_instructions`, then list it here.
+
+See `docs/agent-orchestration.md` in the wiki for setup, model routing, and a sample task queue.

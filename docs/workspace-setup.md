@@ -92,7 +92,9 @@ Re-copy it when it changes, or script that copy step instead of relying on a lin
 make Codex load instructions (AGENTS.md or skills) from that directory. Don't rely on it for
 instruction discovery.
 
-Subagents work the same way: Codex reads `.codex/agents/*.toml` from the project, so copy the ones you want into each product repo's `.codex/agents/` (they reference the wiki's `standards/` by relative path, so adjust if your layout differs).
+For shared subagents, reference the wiki's role files with `config_file` entries in the product
+repo's `.codex/config.toml`. See [Tech Lead setup](agent-orchestration.md#set-up-a-product-repo)
+for an example. This keeps role definitions in the wiki without requiring copies or symlinks.
 
 ## 5. Trusted projects
 

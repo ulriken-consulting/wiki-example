@@ -6,13 +6,40 @@
 ## Set up a product repo
 
 1. Copy `templates/AGENTS.md` to the product repo root and fill in the build and test commands.
-2. Copy `tech-lead.toml`, `code-reviewer.toml`, `test-runner.toml`, and the relevant stack agents
-   into the trusted product repo's `.codex/agents/`. Make the referenced wiki standards readable.
-3. Merge the `[agents]` block from `.codex/config.toml.example` into the product repo's
-   `.codex/config.toml`. On the V1 backend, `max_depth = 2` permits primary session ->
-   `tech-lead` -> specialist. V2 ignores this setting. If the coordinator cannot spawn
-   specialists, the primary session can continue with the named agents if permitted,
-   retaining the same approvals, checks, and repair counts.
+2. Keep the wiki and product repo as siblings and make the wiki standards readable. Merge
+   the `[agents]` block from the wiki's `.codex/config.toml.example` into the trusted product
+   repo's `.codex/config.toml`. Add `config_file` entries for the shared roles, as shown below.
+3. Review wiki updates before using them and start a fresh Codex session. The references
+   pick up the updated role definitions without copying files.
+
+For a Java and React project, add these entries to the product repo's `.codex/config.toml`:
+
+```toml
+[agents.tech-lead]
+config_file = "../../wiki-example/.codex/agents/tech-lead.toml"
+
+[agents.java-developer]
+config_file = "../../wiki-example/.codex/agents/java-developer.toml"
+
+[agents.react-developer]
+config_file = "../../wiki-example/.codex/agents/react-developer.toml"
+
+[agents.code-reviewer]
+config_file = "../../wiki-example/.codex/agents/code-reviewer.toml"
+
+[agents.test-runner]
+config_file = "../../wiki-example/.codex/agents/test-runner.toml"
+```
+
+Paths are relative to the `config.toml` declaring them. Choose the roles for your stack; for
+the Kotlin example below, use `kotlin-developer` and `kotlin-developer.toml` instead of
+`java-developer` and `java-developer.toml`. Keep a local copy only to customize or pin a role
+independently. Do not register the same role both by reference and as a local copy.
+
+On the V1 backend, `max_depth = 2` permits primary session -> `tech-lead` -> specialist. V2
+ignores this setting. If the coordinator cannot spawn specialists, the primary session can
+continue with the named agents if permitted, retaining the same approvals, checks, and repair
+counts.
 
 The workflow and handoff contract live in `.codex/agents/tech-lead.toml`. Model selection is
 per task: use a lighter model for a narrow lookup or known test command, the configured
@@ -42,5 +69,6 @@ An example run: review finds that tabs are still accepted -> Kotlin developer fi
 fresh review and service tests pass -> React work starts. If the service check cannot run,
 report `service-validation` as `BLOCKED` and leave `form-validation` pending.
 
-Codex references checked on 2026-12-06: [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-and the [config schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json).
+Codex references checked on 2026-12-07: [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents),
+[configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), and
+[config schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json).

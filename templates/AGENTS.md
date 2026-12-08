@@ -62,8 +62,8 @@ mistake twice.
   components or when a development/review loop is requested. Send the goal, repo scope,
   constraints, and acceptance criteria, then wait for its result. Handle small,
   single-component tasks directly unless a loop was requested.
-- If `tech-lead` cannot spawn specialists but the primary session can, run the workflow in
-  `.codex/agents/tech-lead.toml` with direct delegation. If required delegation is unavailable,
+- If `tech-lead` cannot spawn specialists but the primary session can, use the workflow in the
+  configured `tech-lead` role file with direct delegation. If required delegation is unavailable,
   report it as a blocker; do not substitute self-review for independent review.
   Setup and example: `docs/agent-orchestration.md` in the wiki.
 
